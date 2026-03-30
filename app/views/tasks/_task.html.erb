@@ -1,0 +1,40 @@
+<div id="<%= dom_id task %>">
+  <div>
+    <strong>Title:</strong>
+    <%= task.title %>
+  </div>
+
+  <div>
+    <strong>Description:</strong>
+    <%= task.description %>
+  </div>
+
+  <span class="badge bg-<%= 
+    case task.status
+    when "pending" then "secondary"
+    when "in_progress" then "warning"
+    when "completed" then "success"
+    else "secondary"
+    end
+  %>">
+    <%= task.status&.humanize || "Pending" %>
+  </span>
+
+  <div>
+    <strong>Priority:</strong>
+    <%= task.priority %>
+  </div>
+
+  <div>
+    <strong>Due date:</strong>
+    <%= task.due_date %>
+  </div>
+
+  <% unless task.completed? %>
+    <%= button_to "Complete",
+        task_path(task, task: { status: "completed" }),
+        method: :patch,
+        class: "btn btn-success btn-sm" %>
+  <% end %>
+
+</div>
